@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nadulshreeboutique.in/sitemap.xml

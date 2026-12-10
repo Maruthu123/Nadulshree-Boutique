@@ -1,3 +1,4 @@
+
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
@@ -18,11 +19,19 @@ app.set('trust proxy', 1); // Render runs behind a proxy
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// CLIENT_URL = your website address(es), comma separated. A * wildcard is allowed, e.g. https://*.netlify.app
-const allowed = [process.env.CLIENT_URL || 'http://localhost:5173', process.env.NEXORA_CLIENT_URL || ''].join(',').split(',').map((x) => x.trim().replace(/\/$/, '')).filter(Boolean);
+// CLIENT_URL = your website address(es), comma separated.
+const allowed = [
+  process.env.CLIENT_URL || 'http://localhost:5173',
+  process.env.NEXORA_CLIENT_URL || '',
+  'https://nadulshreeboutique.in',
+  'https://www.nadulshreeboutique.in',
+  'https://nadulshree-boutique.netlify.app'
+].join(',').split(',').map((x) => x.trim().replace(/\/$/, '')).filter(Boolean);
+
 const originOk = (origin) => allowed.some((rule) => (rule.includes('*')
   ? new RegExp(`^${rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^.]+')}$`).test(origin)
   : rule === origin));
+
 app.use(cors({
   origin(origin, cb) {
     if (!origin || originOk(origin)) return cb(null, true);
@@ -30,6 +39,7 @@ app.use(cors({
     cb(Object.assign(new Error(`CORS blocked for ${origin}. Add it to CLIENT_URL on the server.`), { status: 403 }));
   },
 }));
+
 app.use(express.json({ limit: '4mb' }));
 
 // Brute-force protection on login / register / OTP
