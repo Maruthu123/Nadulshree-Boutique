@@ -22,6 +22,15 @@ const TOPICS = ['Shirt enquiry', 'Size help', 'Order or delivery', 'Function / b
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=2000&q=80';
 
+/* Shop location on Google Maps */
+const MAP_LINK = 'https://maps.app.goo.gl/9uQ4dcUbPdxvDHdi9';
+
+/* Address shown on this page */
+const ADDRESS = 'Tiruchuli Road, Chithalakundu, Aruppukkottai';
+
+/* Map pin = the place your Google Maps link opens */
+const MAP_QUERY = 'Nexora Solutions and Menswear, East St, Chittalakundu, Tamil Nadu 626129';
+
 const MARQUEE = ['WHATSAPP', 'CALL US', 'VISIT THE SHOP', 'INSTAGRAM', 'SIZE HELP', 'NEXORA MENSWEAR'];
 
 const THREAD = 'M30 310 C 90 110, 150 380, 205 210 S 320 40, 372 150';
@@ -266,10 +275,11 @@ export default function NxContact() {
               <FiArrowUpRight className="nxc-row-arrow" />
             </motion.a>
 
-            <motion.div className="nxc-row nxc-row-static" variants={rowVariants}>
+            <motion.a className="nxc-row" href={MAP_LINK} target="_blank" rel="noreferrer" variants={rowVariants}>
               <span className="nxc-row-icon"><FiMapPin /></span>
-              <div><b>Address</b><small>{nx.address}</small></div>
-            </motion.div>
+              <div><b>Address</b><small>{ADDRESS}</small></div>
+              <FiArrowUpRight className="nxc-row-arrow" />
+            </motion.a>
 
             <p className="nxc-note">Fastest reply: WhatsApp. Your enquiry on the right also reaches us there.</p>
           </motion.div>
@@ -343,10 +353,13 @@ export default function NxContact() {
         <div className="nxc-wrap nxc-two">
           <R className="nxc-map">
             <div className="nxc-map-frame">
-              <iframe title="Nexora Menswear on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(nx.address)}&output=embed`} />
+              <iframe title="Nexora Menswear on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`} />
               <span className="nxc-corner nxc-corner-tl" />
               <span className="nxc-corner nxc-corner-br" />
             </div>
+            <a className="nxc-outline" href={MAP_LINK} target="_blank" rel="noreferrer" style={{ marginTop: 14 }}>
+              <FiMapPin /> Open in Google Maps <FiArrowUpRight />
+            </a>
           </R>
 
           <R delay={0.1} className="nxc-panel nxc-quick">
@@ -373,7 +386,7 @@ export default function NxContact() {
         </div>
       </section>
 
-      <PhotoBand src={NX_IMG.shirtsFolded} kicker="VISIT OR MESSAGE" title="We are easy to reach" text={`Find us at ${nx.address}. Not nearby? WhatsApp us and we will send the shirt to your door.`} />
+      <PhotoBand src={NX_IMG.shirtsFolded} kicker="VISIT OR MESSAGE" title="We are easy to reach" text={`Find us at ${ADDRESS}. Not nearby? WhatsApp us and we will send the shirt to your door.`} />
     </main>
   );
 }

@@ -5,7 +5,7 @@ import ImageUploader from '../../components/ImageUploader';
 import ProductImage from '../../components/ProductImage';
 import api, { errMsg, inr } from '../../api';
 
-const EMPTY = { name: '', category_id: '', price: '', mrp: '', stock: '', sizes: '', colors: '', description: '', images: [], is_active: true, is_featured: false };
+const EMPTY = { name: '', category_id: '', category_name: '', store: 'boutique', price: '', mrp: '', stock: '', sizes: '', colors: '', description: '', images: [], is_active: true, is_featured: false };
 const SIZE_HINTS = { standard: 'S, M, L, XL, XXL', free: 'Free Size' };
 
 export default function AdminProducts({ store = 'all' }) {
@@ -18,18 +18,20 @@ export default function AdminProducts({ store = 'all' }) {
   const [error, setError] = useState('');
   const [msg, setMsg] = useState('');
   const [filter, setFilter] = useState('');
+  const [newCat, setNewCat] = useState(false); // true = typing a brand-new category
 
   const load = () => api.get('/admin/products', { params: { store } }).then((r) => setList(r.data)).catch((e) => setMsg(errMsg(e)));
   useEffect(() => { setList(null); load(); }, [store]);
   useEffect(() => { api.get('/admin/categories').then((r) => setCats(r.data)); }, []);
+  const reloadCats = () => api.get('/admin/categories').then((r) => setCats(r.data)).catch(() => {});
   const shownCats = cats.filter((c) => store === 'all' || c.store === store);
 
-  const openNew = () => { setForm({ ...EMPTY, category_id: shownCats[0]?.id || '' }); setEditId(null); setError(''); };
+  const openNew = () => { setForm({ ...EMPTY, category_id: shownCats[0]?.id || '', store: store === 'menswear' ? 'menswear' : 'boutique' }); setNewCat(false); setEditId(null); setError(''); };
   const openEdit = (p) => {
-    setForm({ ...p, category_id: p.category_id || '', mrp: p.mrp ?? '', sizes: p.sizes.join(', '), colors: p.colors.join(', ') });
-    setEditId(p.id); setError('');
+    setForm({ ...p, category_id: p.category_id || '', category_name: '', store: p.store || 'boutique', mrp: p.mrp ?? '', sizes: p.sizes.join(', '), colors: p.colors.join(', ') });
+    setEditId(p.id); setError(''); setNewCat(false);
   };
-  const close = () => { setForm(null); setImgUrl(''); };
+  const close = () => { setForm(null); setImgUrl(''); setNewCat(false); };
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   const addImageUrl = () => {
@@ -46,7 +48,7 @@ export default function AdminProducts({ store = 'all' }) {
       if (editId) await api.put(`/admin/products/${editId}`, form);
       else await api.post('/admin/products', form);
       setMsg(editId ? 'Product updated' : 'Product added');
-      close(); await load();
+      close(); await load(); reloadCats();
     } catch (err) { setError(errMsg(err)); } finally { setBusy(false); }
   };
 
@@ -106,10 +108,31 @@ export default function AdminProducts({ store = 'all' }) {
               <div className="form-grid">
                 <label className="span2">Product name<input value={form.name} onChange={(e) => set('name', e.target.value)} required /></label>
                 <label>Category
-                  <select value={form.category_id} onChange={(e) => set('category_id', e.target.value)} required>
+                  <select
+                    value={newCat ? '__new__' : form.category_id}
+                    onChange={(e) => {
+                      if (e.target.value === '__new__') { setNewCat(true); set('category_id', ''); }
+                      else { setNewCat(false); setForm((f) => ({ ...f, category_id: e.target.value, category_name: '' })); }
+                    }}
+                    required
+                  >
                     {shownCats.map((c) => <option key={c.id} value={c.id}>{store === 'all' ? `${c.store === 'menswear' ? 'Nexora' : 'Nadulshree'} - ${c.name}` : c.name}</option>)}
+                    <option value="__new__">+ Add new category…</option>
                   </select>
                 </label>
+                {newCat && (
+                  <label>New category name
+                    <input value={form.category_name} onChange={(e) => set('category_name', e.target.value)} placeholder="Type new category" maxLength={80} required autoFocus />
+                  </label>
+                )}
+                {newCat && store === 'all' && (
+                  <label>New category for
+                    <select value={form.store} onChange={(e) => set('store', e.target.value)}>
+                      <option value="boutique">Nadulshree</option>
+                      <option value="menswear">Nexora</option>
+                    </select>
+                  </label>
+                )}
                 <label>Stock (pieces)<input type="number" min="0" value={form.stock} onChange={(e) => set('stock', e.target.value)} required /></label>
                 <label>Selling price (₹)<input type="number" min="0" value={form.price} onChange={(e) => set('price', e.target.value)} required /></label>
                 <label>MRP (₹) — optional, for discount<input type="number" min="0" value={form.mrp} onChange={(e) => set('mrp', e.target.value)} /></label>

@@ -79,6 +79,24 @@ function parseProduct(b) {
   };
 }
 
+// Category can be typed: an existing name is reused, a new name is created on the spot.
+const slugify = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'category';
+async function resolveCategory(req, b) {
+  const name = String(b.category_name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (!name) return parseInt(b.category_id, 10) || null; // nothing typed: keep the old behaviour
+  const found = await query('SELECT id FROM categories WHERE LOWER(name) = LOWER($1)', [name]);
+  if (found.rows[0]) return found.rows[0].id;
+  const store = isNx(req) ? 'menswear' : (['boutique', 'menswear'].includes(b.store) ? b.store : (['boutique', 'menswear'].includes(scoped(req)) ? scoped(req) : 'boutique'));
+  const base = slugify(name);
+  let slug = base;
+  for (let i = 2; (await query('SELECT 1 FROM categories WHERE slug = $1', [slug])).rows[0]; i += 1) slug = `${base}-${i}`;
+  const { rows } = await query(
+    'INSERT INTO categories (name, slug, sort_order, store) VALUES ($1, $2, (SELECT COALESCE(MAX(sort_order), 0) + 1 FROM categories WHERE store = $3), $3) RETURNING id',
+    [name, slug, store],
+  );
+  return rows[0].id;
+}
+
 const PRODUCT_SELECT = `SELECT p.*, c.name AS category_name, ${COAL} AS store FROM products p LEFT JOIN categories c ON c.id = p.category_id`;
 
 router.get('/products', wrap(async (req, res) => {
@@ -93,6 +111,7 @@ router.get('/categories', wrap(async (req, res) => {
 
 router.post('/products', wrap(async (req, res) => {
   const p = parseProduct(req.body);
+  p.category_id = await resolveCategory(req, req.body);
   await assertCategory(req, p.category_id);
   const { rows } = await query(
     `INSERT INTO products (category_id,name,description,price,mrp,sizes,colors,images,stock,is_active,is_featured)
@@ -105,6 +124,7 @@ router.post('/products', wrap(async (req, res) => {
 router.put('/products/:id', wrap(async (req, res) => {
   const p = parseProduct(req.body);
   await assertProduct(req, req.params.id);
+  p.category_id = await resolveCategory(req, req.body);
   await assertCategory(req, p.category_id);
   const { rowCount } = await query(
     `UPDATE products SET category_id=$1,name=$2,description=$3,price=$4,mrp=$5,sizes=$6,colors=$7,images=$8,

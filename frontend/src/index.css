@@ -1186,6 +1186,7 @@ input.switch:checked::after { transform: translateX(18px); }
 .ct-card.wa .ct-ic { background: #25d366; box-shadow: 0 10px 22px rgba(37, 211, 102, .35); }
 .ct-card.ig .ct-ic { background: linear-gradient(45deg, #f9a03f, #ff5e3a 40%, #d6249f 75%, #6b4fe0); box-shadow: 0 10px 22px rgba(214, 36, 159, .3); }
 .ct-card.ph .ct-ic { background: var(--g700); box-shadow: 0 10px 22px rgba(30, 32, 35, .25); }
+.ct-card.ad .ct-ic { background: #d6453d; box-shadow: 0 10px 22px rgba(214, 69, 61, .3); }
 .ct-card small { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g400); font-weight: 600; }
 .ct-card b { display: block; font-size: 1.08rem; color: var(--g900); word-break: break-all; line-height: 1.3; }
 .ct-card em { display: block; font-style: normal; color: var(--g500); font-size: .84rem; }
@@ -1269,3 +1270,7 @@ input.switch:checked::after { transform: translateX(18px); }
 .admin.is-nx .admin-side { background: linear-gradient(180deg, #050608, #0e1116); }
 .store-tag { margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-style: normal; font-size: .68rem; font-weight: 600; background: #0b0d11; color: #ffb020; vertical-align: middle; }
 @media (max-width: 900px) { .admin-top { flex-wrap: wrap; } .store-switch { order: 5; width: 100%; overflow-x: auto; } }
+
+/* contact page map */
+.ct-map { margin-top: 34px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); background: var(--g200); }
+.ct-map iframe { display: block; width: 100%; height: 340px; border: 0; }

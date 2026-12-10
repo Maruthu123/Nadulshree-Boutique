@@ -2,13 +2,16 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
-import { FiPhone, FiCheckCircle, FiUser, FiSmartphone, FiMail, FiClock, FiShoppingBag, FiShield, FiArrowUpRight, FiHelpCircle } from 'react-icons/fi';
+import { FiPhone, FiMapPin, FiCheckCircle, FiUser, FiSmartphone, FiMail, FiClock, FiShoppingBag, FiShield, FiArrowUpRight, FiHelpCircle } from 'react-icons/fi';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import { IMG } from '../data/images';
 import { useConfig } from '../context/ConfigContext';
 import api from '../api';
 
+
+const ADDRESS = '159, Municipal Colony Main Rd, Jansi Nagar, Municipal Colony, Erode, Tamil Nadu 638004';
+const MAP_SEARCH = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 
 const TOPICS = ['Order help', 'Size & fit', 'Colour match', 'Delivery status', 'Payment', 'Other'];
 const EMPTY = { name: '', phone: '', email: '', topic: TOPICS[0], message: '' };
@@ -58,6 +61,7 @@ export default function Contact() {
     ['wa', FaWhatsapp, 'WhatsApp', phone, 'Fastest way, we reply personally', `https://wa.me/${whatsapp}`],
     ['ig', FaInstagram, 'Instagram', `@${instagram}`, 'Our main shop. DM us to order!', `https://instagram.com/${instagram}`],
     ['ph', FiPhone, 'Call us', phone, 'Talk to us directly', `tel:+${whatsapp}`],
+    ['ad', FiMapPin, 'Visit us', 'Erode, Tamil Nadu', ADDRESS, MAP_SEARCH],
   ];
 
   const INFO = [
@@ -165,6 +169,13 @@ export default function Contact() {
             </div>
           </Reveal>
         </div>
+
+        {/* ---------------- map ---------------- */}
+        <Reveal>
+          <div className="ct-map">
+            <iframe title="Nadulshree Boutique on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`} />
+          </div>
+        </Reveal>
 
         {/* ---------------- info band ---------------- */}
         <Reveal>
