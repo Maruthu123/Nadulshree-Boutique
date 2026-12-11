@@ -57,11 +57,12 @@ router.get('/testimonials', wrap(async (req, res) => {
   )).rows);
 }));
 
-// A customer can write a review only after a delivered order; admin approves it first
+// Any logged-in customer can write a review (also people who bought on WhatsApp / Instagram).
+// Nothing is public until the admin approves it. Small limit stops spam.
 router.post('/testimonials', requireAuth, wrap(async (req, res) => {
   const store = req.body.store === 'menswear' ? 'menswear' : 'boutique';
-  const delivered = await query("SELECT 1 FROM orders WHERE user_id = $1 AND status = 'delivered' AND store = $2 LIMIT 1", [req.user.id, store]);
-  if (!delivered.rowCount) return res.status(403).json({ error: 'You can write a review after your order is delivered' });
+  const recent = await query("SELECT COUNT(*)::int AS n FROM testimonials WHERE user_id = $1 AND store = $2 AND created_at > NOW() - INTERVAL '1 day'", [req.user.id, store]);
+  if (recent.rows[0].n >= 3) return res.status(429).json({ error: 'You have already sent a few reviews today. Please try again tomorrow.' });
   const message = (req.body.message || '').trim();
   const image = cleanImg(req.body.image_url) || null;
   if (message.length < 5 && !image) return res.status(400).json({ error: 'Please write a few words or add a photo' });

@@ -44,15 +44,15 @@
 /* ===== Filter bar ===== */
 .ns-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:0 0 26px;padding:12px 14px;border-radius:18px;
   background:var(--ns-card);border:1px solid rgba(255,176,32,.28)}
-.ns-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ns-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 auto;min-width:0}
 .ns-chips button{cursor:pointer;padding:9px 18px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--ns-text);
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:transform .25s,background .25s,color .25s,border-color .25s}
 .ns-chips button:hover{transform:translateY(-2px);border-color:#ffb020}
 .ns-chips button.on{color:#0b0f17;border-color:transparent;background:linear-gradient(135deg,#ffb020,#ffd36b);box-shadow:0 8px 20px -10px rgba(255,176,32,.7)}
-.ns-right{display:flex;align-items:center;gap:14px}
-.ns-count{font-size:.88rem;color:var(--ns-mut)}
+.ns-right{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex:0 0 auto;margin-left:auto}
+.ns-count{font-size:.88rem;color:var(--ns-mut);white-space:nowrap}
 .ns-count b{color:#ffb020;font-size:1.05rem}
-.ns-right select{cursor:pointer;padding:10px 14px;border-radius:12px;font-size:.9rem;color:var(--ns-text);background:#0b0f17;border:1px solid rgba(34,211,238,.4);outline:0}
+.ns-right select{width:auto;min-width:200px;height:42px;line-height:1.2;cursor:pointer;padding:0 14px;border-radius:12px;font-size:.9rem;color:var(--ns-text);background:#0b0f17;border:1px solid rgba(34,211,238,.4);outline:0}
 .ns-right select:focus{border-color:#22d3ee}
 .ns-right select option{background:#0b0f17;color:#f3f5f9}
 
@@ -93,7 +93,8 @@
   .ns-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
   .ns-chips::-webkit-scrollbar{display:none}
   .ns-chips button{flex:none}
-  .ns-right{justify-content:space-between}
+  .ns-right{justify-content:space-between;margin-left:0}
+  .ns-right select{flex:1 1 auto;min-width:0;margin-left:auto;max-width:230px}
   .ns-trust{grid-template-columns:1fr}
   .nsh-search .go{padding:10px 16px}
 }

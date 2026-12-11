@@ -45,15 +45,15 @@ const CLIENT_PHOTOS = [
 const MARQUEE = ['REAL PEOPLE', 'REAL PHOTOS', 'REAL FEEDBACK', 'HAPPY CUSTOMERS', 'NEXORA MENSWEAR'];
 
 const TRUST = [
-  { icon: FiCheckCircle, title: 'Verified', text: 'Only after delivery' },
+  { icon: FiCheckCircle, title: 'Verified', text: 'Login with your account' },
   { icon: FiCamera, title: 'Photos', text: 'Wearing your shirt' },
   { icon: FiThumbsUp, title: 'Approved', text: 'By us before it shows' },
   { icon: FiUser, title: 'Yours', text: 'Remove it any time' },
 ];
 
 const STEPS = [
-  ['01', 'Order a shirt', 'Pay online and track it in My Orders.'],
-  ['02', 'Get it delivered', 'The review box opens once your order is delivered.'],
+  ['01', 'Create your account', 'Bought on WhatsApp, Instagram or on this website? Just sign up or login.'],
+  ['02', 'Get your shirt', 'The review box is open as soon as you are logged in.'],
   ['03', 'Write or add a photo', 'A few words and a photo wearing the shirt is perfect.'],
   ['04', 'We approve it', 'Your review then shows on this page and our Instagram.'],
 ];
@@ -307,7 +307,7 @@ export default function NxHappy() {
               <span className="nxh-empty-icon"><FiStar /></span>
               <h3>{reviews.length === 0 ? 'Feedback will appear here' : 'No reviews with photos yet'}</h3>
               <p>{reviews.length === 0
-                ? 'Customer feedback and photos are shown here. Be the first after your order is delivered!'
+                ? 'Customer feedback and photos are shown here. Be the first, login and share yours!'
                 : 'Try the All tab, or add a photo with your own review.'}</p>
               <a href="#nxh-share" className="nxh-btn-dark">WRITE A REVIEW <FiArrowUpRight /></a>
             </motion.div>
@@ -386,7 +386,7 @@ export default function NxHappy() {
           {!user ? (
             <div className="nxh-login">
               <span className="nxh-empty-icon"><FiUser /></span>
-              <p>Please <Link to="/menswear/login" state={{ from: '/menswear/happy-customers' }} className="nxh-link">login</Link> to write a review. You can review after your order is delivered.</p>
+              <p>Please <Link to="/menswear/login" state={{ from: '/menswear/happy-customers' }} className="nxh-link">login</Link> to write a review. Bought on WhatsApp or Instagram? Create an account and share your review.</p>
             </div>
           ) : (
             <form className="nxh-panel" onSubmit={submit}>

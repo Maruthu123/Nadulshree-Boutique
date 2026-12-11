@@ -40,7 +40,7 @@ export default function HappyCustomers() {
       <PageHero title="Happy Customers" subtitle="Real feedback from the people who shop with us" image={IMG.banner.happy} />
       <section className="section container">
         {reviews === null ? <div className="skeleton tall" /> : reviews.length === 0 ? (
-          <div className="empty"><span>💛</span><h3>Feedback will appear here</h3><p>Customer feedback and photos are shown here. Be the first after your order is delivered!</p></div>
+          <div className="empty"><span>💛</span><h3>Feedback will appear here</h3><p>Customer feedback and photos are shown here. Be the first, login and share yours!</p></div>
         ) : (
           <>
             {withPhoto.length > 0 && (
@@ -73,7 +73,7 @@ export default function HappyCustomers() {
         <div className="container narrow">
           <Reveal><h2 className="sec-title">Share your <span>experience</span></h2></Reveal>
           {!user ? (
-            <p className="center muted">Please <Link to="/login" state={{ from: '/happy-customers' }} className="link">login</Link> to write a review. You can review after your order is delivered.</p>
+            <p className="center muted">Please <Link to="/login" state={{ from: '/happy-customers' }} className="link">login</Link> to write a review. Bought on WhatsApp or Instagram? Create an account and share your review.</p>
           ) : (
             <motion.form className="card" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <div className="rate" role="radiogroup" aria-label="Rating">
