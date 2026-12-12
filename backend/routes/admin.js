@@ -189,11 +189,11 @@ router.patch('/orders/:id', wrap(async (req, res) => {
     }
 
     await client.query(
-      `UPDATE orders SET status=$1, current_location=$2, payment_status=$3,
-         cancel_reason = CASE WHEN $1 = 'cancelled' AND cancel_reason IS NULL THEN 'Cancelled by shop' ELSE cancel_reason END,
-         cancelled_at = CASE WHEN $1 = 'cancelled' AND cancelled_at IS NULL THEN NOW() ELSE cancelled_at END,
+      `UPDATE orders SET status=$1::varchar, current_location=$2, payment_status=$3,
+         cancel_reason = CASE WHEN $1::varchar = 'cancelled' AND cancel_reason IS NULL THEN 'Cancelled by shop' ELSE cancel_reason END,
+         cancelled_at = CASE WHEN $1::varchar = 'cancelled' AND cancelled_at IS NULL THEN NOW() ELSE cancelled_at END,
          expected_delivery = COALESCE($4::date, expected_delivery),
-         delivered_at = CASE WHEN $1 = 'delivered' AND delivered_at IS NULL THEN NOW() ELSE delivered_at END
+         delivered_at = CASE WHEN $1::varchar = 'delivered' AND delivered_at IS NULL THEN NOW() ELSE delivered_at END
        WHERE id=$5`,
       [newStatus, location, pay, expected_delivery || null, id],
     );
